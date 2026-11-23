@@ -52,7 +52,7 @@
     },
     "wireplumber": {
         "format": "{icon} {volume}%",
-        "format-bluetooth": "󰂰",
+        // "format-bluetooth": "󰂰",
         "nospacing": 1,
         "tooltip-format": false,
         "format-muted": "󰝟",
