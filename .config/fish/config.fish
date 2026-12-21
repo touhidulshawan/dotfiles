@@ -78,3 +78,32 @@ set -gx MANPAGER "nvim +Man!"
 if status is-interactive
     colorscript random
 end
+
+# =========================================
+# FUNCTIONS
+# ========================================
+
+# create new project with directory structure
+function np
+    read -P "Enter project name: " project_name
+
+    if test -z "$project_name"
+        echo "Error: Project name cannot be empty."
+        return 1
+    end
+
+    set folder_name "$project_name"
+    set project_dir "./$folder_name"
+
+    if test -e "$project_dir"
+        echo "Error: Folder already exists: $folder_name"
+        return 1
+    end
+
+    mkdir -p "$project_dir"/{audio,drawing-files,post-production}
+
+    echo ""
+    echo "Project created successfully!"
+    echo ""
+    tree "$project_dir"
+end

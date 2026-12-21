@@ -310,3 +310,35 @@ ex() {
         *)         echo "'$1' cannot be extracted via ex()"; return 1 ;;
     esac
 }
+
+# create new project directory in my workspace
+np() {
+    read -rp "Enter project name: " project_name
+
+    if [[ -z "$project_name" ]]; then
+        echo "Error: Project name cannot be empty."
+        return 1
+    fi
+
+    project_dir="./$project_name"
+
+    if [[ -e "$project_dir" ]]; then
+        echo "Error: Folder already exists: $project_name"
+        return 1
+    fi
+
+    mkdir -p "$project_dir"/{audio,drawing-files,post-production} || {
+        echo "Error: Failed to create project folders."
+        return 1
+    }
+
+    echo ""
+    echo "Project created successfully!"
+    echo ""
+
+    if command -v tree >/dev/null 2>&1; then
+        tree "$project_dir"
+    else
+        find "$project_dir" -type d
+    fi
+}
